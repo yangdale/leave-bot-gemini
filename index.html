@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>請假條例機器人（Gemini 純前端版）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>請假條例機器人</h1>
+    <p class="sub">純前端・不留紀錄・API Key 只在你的瀏覽器</p>
+  </header>
+
+  <main class="layout">
+    <!-- 左側：設定 -->
+    <section class="panel side">
+      <h2>① Gemini API Key</h2>
+      <div class="key-row">
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="貼上你的 Gemini API Key">
+        <button id="toggleKey" class="ghost" type="button" title="顯示／隱藏">👁</button>
+      </div>
+      <label class="check">
+        <input id="rememberKey" type="checkbox">
+        記住到關閉分頁為止
+      </label>
+      <button id="clearKey" class="ghost small" type="button">清除 Key</button>
+      <p class="hint">Key 只放在這個分頁，直接送到 Google，不經過任何伺服器。到 <span class="mono">aistudio.google.com</span> 建立新的 Key。</p>
+
+      <h2>② 模型</h2>
+      <select id="model">
+        <option value="gemini-3.5-flash-lite" selected>gemini-3.5-flash-lite（預設）</option>
+        <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash（最強）</option>
+      </select>
+
+      <h2>③ 上傳 PDF</h2>
+      <label id="drop" class="drop" for="fileInput">
+        <input id="fileInput" type="file" accept="application/pdf,.pdf" multiple>
+        <span>拖曳 PDF 到這裡，或點一下選檔</span>
+      </label>
+      <ul id="fileList" class="files"></ul>
+      <p class="hint">PDF 只存在這個分頁的記憶體，重新整理就會清空。</p>
+
+      <h2>④ 文件差異</h2>
+      <button id="diffBtn" type="button">比對兩份文件差異</button>
+      <p class="hint">列出文件之間互相衝突的地方，以及要以哪一份為準。</p>
+
+      <div class="warn">
+        免費版的內容可能被 Google 用來改善產品，請勿上傳真實的機密文件。
+      </div>
+    </section>
+
+    <!-- 右側：對話 -->
+    <section class="panel chat">
+      <div id="messages" class="messages">
+        <div class="msg bot">
+          <div class="bubble">
+            先完成左邊的 ①～③，再問我請假或加班的問題。<br>
+            例如：「特休沒休完可以留到什麼時候？」、「補休多久內要用完？」
+          </div>
+        </div>
+      </div>
+      <form id="askForm" class="ask">
+        <textarea id="question" rows="2" placeholder="輸入問題，Enter 送出，Shift+Enter 換行"></textarea>
+        <button id="askBtn" type="submit">送出</button>
+      </form>
+      <div class="chat-tools">
+        <button id="clearChat" class="ghost small" type="button">清除對話</button>
+        <span id="status" class="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

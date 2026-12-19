@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請假與加班問答</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>請假與加班問答</h1>
+  <p>上傳兩份文件，直接問問題。所有處理都在你的瀏覽器完成，不記錄任何對話。</p>
+</header>
+<div class="layout">
+  <aside class="side">
+    <section class="box">
+      <h2>1. Gemini 金鑰</h2>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="貼上你的 API Key">
+      <div class="row">
+        <button id="verify" type="button">驗證並載入模型</button>
+        <button id="clearKey" type="button" class="ghost">清除金鑰</button>
+      </div>
+      <label for="model">模型</label>
+      <select id="model" disabled><option>請先驗證金鑰</option></select>
+      <p class="hint">金鑰只保留到你關閉這個分頁，且只會送到 Google。</p>
+      <p id="keyStatus" class="status" role="status"></p>
+    </section>
+    <section class="box">
+      <h2>2. 文件</h2>
+      <label for="f26">2026 年版請假與加班管理辦法</label>
+      <input id="f26" type="file" accept="application/pdf">
+      <p id="s26" class="status" role="status"></p>
+      <label for="f25">2025 年版常見問答 FAQ</label>
+      <input id="f25" type="file" accept="application/pdf">
+      <p id="s25" class="status" role="status"></p>
+    </section>
+  </aside>
+  <main class="main">
+    <section class="box">
+      <h2>FAQ 的問題</h2>
+      <div id="faqList" class="chips"><span class="hint">上傳 FAQ 後，問題會列在這裡，點一下就能提問。</span></div>
+    </section>
+    <section class="box">
+      <div class="row between">
+        <h2>問答</h2>
+        <button id="diffBtn" type="button" disabled>比較兩份文件差異</button>
+      </div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="row ask">
+        <input id="q" type="text" placeholder="輸入問題，例如：補休要在多久內休完？" disabled>
+        <button id="send" type="button" disabled>送出</button>
+      </div>
+      <p id="msg" class="status err" role="alert"></p>
+    </section>
+    <section id="diffBox" class="box" hidden>
+      <h2>兩份文件差異</h2>
+      <p class="hint">由 AI 整理，數字與天數請以原文為準。</p>
+      <div class="scroll"><table id="diffTable"></table></div>
+    </section>
+  </main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
